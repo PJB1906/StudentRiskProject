@@ -1,6 +1,6 @@
 # Student Performance Risk Prediction System
 
-A machine learning web application that predicts student academic risk with high accuracy, helping educational institutions identify struggling students early and enable timely interventions.
+A Streamlit demonstration of how a dashboard could flag students at academic risk. It runs entirely on **synthetic data**; it has not been validated on real students.
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
 ![Scikit-learn](https://img.shields.io/badge/Scikit--learn-1.4-orange)
@@ -19,21 +19,19 @@ A machine learning web application that predicts student academic risk with high
 - [Project Structure](#project-structure)
 - [Model Performance](#model-performance)
 - [Screenshots](#screenshots)
-- [Future Enhancements](#future-enhancements)
 - [Contributing](#contributing)
-- [License](#license)
 - [Contact](#contact)
 
 ## Overview
 
-This system uses machine learning to predict which students are at risk of poor academic performance based on key indicators like attendance, assignment scores, GPA, and internal marks. The interactive dashboard provides educators with actionable insights to support student success.
+The app generates 100,000 synthetic student records, trains a Random Forest on them and
+lets you explore the results: risk distribution, per-student prediction, search and export.
 
-**Key Highlights:**
-- ✅ 98% prediction accuracy
-- ✅ Processes 100,000+ student records
-- ✅ Real-time risk predictions
-- ✅ Modern gradient UI design
-- ✅ Interactive data visualizations
+**Read the accuracy figure with care.** The "at risk" label is not observed. It is computed
+from the model's own inputs: the top 30% of
+`0.30·(100 − attendance) + 0.25·(100 − assignment) + 15·(4 − GPA) + 0.20·(100 − internal)`.
+The model is therefore relearning a known formula, and its high score says nothing about
+how well it would predict real outcomes.
 
 ##  Features
 
@@ -79,13 +77,13 @@ This system uses machine learning to predict which students are at risk of poor 
 ## Installation
 
 ### Prerequisites
-- Python 3.8 or higher
+- Python 3.9 to 3.12 (the pinned packages do not install on newer versions)
 - pip package manager
 
 ### Step 1: Clone the Repository
 ```bash
-git clone https://github.com/PJB1906/student-risk-prediction.git
-cd student-risk-prediction
+git clone https://github.com/PJB1906/StudentRiskProject.git
+cd StudentRiskProject
 ```
 
 ### Step 2: Create Virtual Environment
@@ -143,7 +141,7 @@ The application will open automatically in your default browser at `http://local
 
 ##  Project Structure
 ```
-student-risk-prediction/
+StudentRiskProject/
 │
 ├── app.py                    # Main application file
 ├── requirements.txt          # Python dependencies
@@ -152,28 +150,31 @@ student-risk-prediction/
 ├── screenshots/              # Application screenshots
 │   ├── dashboard.png
 │   ├── prediction.png
-│   └── search.png
+│   ├── search.png
+│   └── performance.png
 │
 └── .gitignore               # Git ignore file
 ```
 
 ##  Model Performance
 
+Measured on a held-out 20% of the synthetic data (see the caveat in the overview):
+
 | Metric | Value |
 |--------|-------|
-| **Accuracy** | 98% |
-| **ROC-AUC Score** | 0.97 |
-| **Dataset Size** | 100,000 students |
-| **Training Time** | ~10 seconds |
-| **Prediction Time** | <1 millisecond per student |
-| **Features Used** | 5 (attendance, assignment, GPA, internal marks, semester) |
+| **Accuracy** | 98.0% |
+| **ROC-AUC** | 0.999 |
+| **Features** | attendance, assignment score, previous GPA, internal marks, semester |
 
-### Feature Importance
-1. **Attendance (30%)** - Most significant predictor
-2. **Internal Marks (25%)** - Second most important
-3. **Assignment Scores (20%)** - Moderate importance
-4. **Previous GPA (15%)** - Supporting indicator
-5. **Semester (10%)** - Contextual factor
+### Feature importance in the trained model
+
+| Feature | Importance |
+|---|---|
+| Previous GPA | 0.54 |
+| Attendance | 0.19 |
+| Assignment score | 0.15 |
+| Internal marks | 0.12 |
+| Semester | 0.00 (random, and not part of the label) |
 
 ## Screenshots
 
@@ -221,7 +222,7 @@ Contributions are welcome! Please follow these steps:
 
 ## Contact
 
-**Your Name**
+**Puranjyoti Bera**
 - GitHub: https://github.com/PJB1906
 - LinkedIn: https://linkedin.com/in/puranjyotibera
 - Email: pjb.pkbrb@gmail.com
